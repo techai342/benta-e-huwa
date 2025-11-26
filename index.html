@@ -21,13 +21,16 @@
     <meta property="og:url" content="">
     <meta property="og:type" content="website">
     
+    <!-- Font Preload for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         :root {
@@ -43,6 +46,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
         }
 
         /* RGB Side Lights */
@@ -93,7 +97,7 @@
             z-index: 1;
         }
 
-        /* Header Styles */
+        /* Header Styles with Mobile Font Fix */
         header {
             text-align: center;
             padding: 40px 20px;
@@ -115,6 +119,31 @@
             animation: neonGlow 3s ease-in-out infinite, slideIn 1s ease-out;
             text-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
             padding: 10px;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            line-height: 1.3;
+            word-wrap: break-word;
+            display: block;
+            width: 100%;
+        }
+
+        /* Fallback for group name display */
+        .group-name-fallback {
+            display: none;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue), var(--neon-cyan), var(--neon-pink));
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: neonGlow 3s ease-in-out infinite, slideIn 1s ease-out;
+            text-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
+            padding: 10px;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.3;
         }
 
         /* Admin Section */
@@ -182,6 +211,7 @@
             margin: 10px 0;
             color: var(--neon-cyan);
             text-shadow: 0 0 10px rgba(0, 204, 255, 0.7);
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .admin-card:hover .admin-name {
@@ -193,6 +223,7 @@
             font-size: 1.1rem;
             color: #aaa;
             font-style: italic;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         /* Group Description */
@@ -243,6 +274,7 @@
         .description-content {
             font-size: 1.1rem;
             line-height: 1.7;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .description-title {
@@ -254,6 +286,7 @@
             background-clip: text;
             color: transparent;
             text-shadow: 0 0 10px rgba(255, 0, 204, 0.5);
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .description-section {
@@ -269,6 +302,7 @@
             margin-bottom: 10px;
             font-size: 1.4rem;
             text-shadow: 0 0 8px rgba(0, 204, 255, 0.5);
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .rules-list {
@@ -280,6 +314,7 @@
             margin-bottom: 8px;
             padding-left: 25px;
             position: relative;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .rules-list li::before {
@@ -338,6 +373,7 @@
             white-space: nowrap;
             margin: 0 auto;
             animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         /* Join Button */
@@ -366,6 +402,7 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .join-button::before {
@@ -399,6 +436,7 @@
             padding: 20px;
             margin-top: 50px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         /* Animations */
@@ -561,6 +599,7 @@
             
             .group-name {
                 font-size: 1.8rem;
+                line-height: 1.4;
             }
             
             .admin-image {
@@ -584,6 +623,20 @@
                 filter: blur(50px);
             }
         }
+
+        /* Special fix for iOS devices */
+        @supports (-webkit-touch-callout: none) {
+            .group-name {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            }
+        }
+
+        /* Special fix for Android devices */
+        @media not all and (pointer: coarse) {
+            .group-name {
+                font-family: "Roboto", "Segoe UI", system-ui, sans-serif, "Noto Color Emoji";
+            }
+        }
     </style>
 </head>
 <body>
@@ -595,7 +648,9 @@
 
     <div class="container">
         <header>
-            <h1 class="group-name">❤⃪⃝⃮⃕⃔𝓑𝓔𝓝𝓣𝓔_𝓔_𝓗𝓤𝓦𝓐🫶🏻⃪⃝⃮⃯⃕⃔</h1>
+            <h1 class="group-name">❤⃪⃝⃮⃯⃕⃔🇧𝐄𝐍𝐓𝐄_𝐄_ 🇭𝐔𝐖𝐀🫶🏻⃪⃝⃮⃯⃕⃔</h1>
+            <!-- Fallback for devices that don't display special characters -->
+            <div class="group-name-fallback" id="fallbackName">BENTE E HUWA GROUP</div>
         </header>
 
         <section class="admin-section">
@@ -681,8 +736,35 @@
     </div>
 
     <script>
-        // Add some interactive animations
+        // Font detection and fallback
         document.addEventListener('DOMContentLoaded', function() {
+            const groupName = document.querySelector('.group-name');
+            const fallbackName = document.getElementById('fallbackName');
+            
+            // Check if special characters are displaying correctly
+            function checkFontSupport() {
+                // Create a test element with special characters
+                const testElement = document.createElement('span');
+                testElement.style.fontSize = '16px';
+                testElement.style.fontFamily = groupName.style.fontFamily;
+                testElement.textContent = '❤⃪⃝⃮⃯⃕⃔🇧𝐄𝐍𝐓𝐄_𝐄_ 🇭𝐔𝐖𝐀🫶🏻⃪⃝⃮⃯⃕⃔';
+                document.body.appendChild(testElement);
+                
+                // Check if the text content matches what we expect
+                const isSupported = testElement.textContent === '❤⃪⃝⃮⃯⃕⃔🇧𝐄𝐍𝐓𝐄_𝐄_ 🇭𝐔𝐖𝐀🫶🏻⃪⃝⃮⃯⃕⃔';
+                
+                document.body.removeChild(testElement);
+                
+                return isSupported;
+            }
+            
+            // If special characters aren't supported, show fallback
+            if (!checkFontSupport()) {
+                groupName.style.display = 'none';
+                fallbackName.style.display = 'block';
+            }
+            
+            // Add some interactive animations
             const cards = document.querySelectorAll('.admin-card');
             const descriptionSections = document.querySelectorAll('.description-section');
             
@@ -697,7 +779,6 @@
             });
             
             // Add floating animation to group name
-            const groupName = document.querySelector('.group-name');
             setInterval(() => {
                 groupName.style.transform = 'translateY(-5px)';
                 setTimeout(() => {
